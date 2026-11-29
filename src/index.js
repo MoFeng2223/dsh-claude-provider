@@ -216,8 +216,10 @@ export async function discoverAnthropicModels({ baseURL, apiKey, signal, fetchIm
 
 function configuredCredentialRef(ctx, provider) {
   if (typeof provider !== 'string' || provider.length === 0) return undefined
-  const section = ctx.get('settings')?.describe().find(entry => entry.ns === PI_AI_SETTINGS_NS)?.value
-  const profile = section?.providers?.[provider]
+  const route = ctx.llm.listConfigurableProviders().find(entry => entry.provider === provider)
+  if (route === undefined) return undefined
+  const section = ctx.get('settings')?.describe().find(entry => entry.ns === route.settingsNs)?.value
+  const profile = route.settingsPath.reduce((value, key) => value?.[key], section)
   const ref = profile?.apiKeyEnv
   return typeof ref === 'string' && ref.length > 0 ? ref : undefined
 }

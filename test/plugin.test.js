@@ -50,8 +50,10 @@ test('shared model row keeps native reasoning controls and scopes adaptive contr
   const jsx = (type, props) => ({ type, props })
   const row = clientFunction('ModelRow', {
     react_jsx_runtime: { jsx, jsxs: jsx },
+    react: { useId: () => "row-test" },
+    textOf$2: clientFunction('textOf$2'),
     ModelsSection_module_css_default: {},
-    _deepseek_ai_dsh_client_ui_primitives: { useRowDragPreview: () => ({}) },
+    _deepseek_ai_dsh_client_ui_primitives_client: { useRowDragPreview: () => ({}) },
     ModelInputTypes: 'input-types',
     ModelReasoningEfforts: 'reasoning-editor',
   })
@@ -62,7 +64,7 @@ test('shared model row keeps native reasoning controls and scopes adaptive contr
   }
   let changed
   const model = { id: 'claude-opus-5', input: ['text'], maxTokens: 123 }
-  const props = { model, order: {}, position: 1, t: key => key, expanded: true, disabled: false,
+  const props = { model, order: {}, position: 1, t: key => key, expanded: true, disabled: false, failures: new Map(),
     inputField: 'input', inputFallback: ['text', 'image'], contextWindow: {}, maxTokens: {},
     onChange: next => { changed = next } }
   assert.equal(collect(row(props), 'select').length, 0)
@@ -96,10 +98,10 @@ test('RC2 provider diagnostics survive the directory join even for inactive prov
   assert.match(builtClient, /role: "alert",[\s\S]*?children: row\.entry\.error/)
 })
 
-test('builds the forked section against DSH 0.2.3-alpha.2', () => {
+test('builds the forked section against DSH 0.2.3-alpha.3', () => {
   assert.equal(packageManifest.exports['./client'], './lib/client.js')
   assert.equal(packageManifest.scripts.build, 'node scripts/build-client.mjs')
-  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.2.3-alpha.2')
+  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.2.3-alpha.3')
   assert.ok(!packageManifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-runtime'))
 })
 
@@ -304,7 +306,7 @@ test('recognizes only provider ids explicitly registered under the Claude provid
 
 function fakeContext({ typed }) {
   const cleanups = []
-  const llm = { discoverModels: async () => ['upstream'] }
+  const llm = { discoverModels: async () => ['upstream'], listConfigurableProviders: () => [{ provider: 'test', settingsNs: 'llm-pi-ai', settingsPath: ['providers', 'test'] }] }
   const ctx = {
     llm,
     settings: {
@@ -554,4 +556,27 @@ test('an absent stored credential does not fall back to an environment key', asy
   await assert.rejects(llm.discoverModels('llm-pi-ai', {
     api: CLAUDE_DISCOVERY_API, provider: 'test', baseURL: 'http://127.0.0.1:1',
   }), /未找到已保存的凭据/)
+})
+
+test('Claude discovery reads the effective provider directory address', async () => {
+  for (const [settingsNs, settingsPath, value] of [
+    ['llm-pi-ai', ['providers', 'test'], { providers: { test: { apiKeyEnv: 'LEGACY_KEY' } } }],
+    ['independent', [], { apiKeyEnv: 'INDEPENDENT_KEY' }],
+    ['independent', ['profile'], { profile: { apiKeyEnv: 'NESTED_KEY' } }],
+  ]) {
+    const { ctx, llm } = fakeContext({ typed: true })
+    llm.listConfigurableProviders = () => [{ provider: 'test', settingsNs, settingsPath }]
+    const expected = settingsPath.reduce((v, k) => v[k], value).apiKeyEnv
+    ctx.get = name => ({
+      settings: { describe: () => [
+        { ns: settingsNs, value },
+        { ns: 'llm-pi-ai', value: { providers: { test: { apiKeyEnv: 'WRONG_SHADOWED_KEY' } } } },
+      ] },
+      credentials: { resolve: async ref => { assert.equal(ref, expected); throw new Error('correct credential source') } },
+    })[name]
+    apply(ctx)
+    await assert.rejects(llm.discoverModels('llm-pi-ai', {
+      api: CLAUDE_DISCOVERY_API, provider: 'test', baseURL: 'http://127.0.0.1:1',
+    }), /correct credential source/)
+  }
 })

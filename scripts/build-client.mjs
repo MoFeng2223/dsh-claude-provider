@@ -140,12 +140,8 @@ replaceOnce(
   '\t\t\t\t\t\t\tconst adaptiveClaude = isClaudeProvider(row, state);\n\t\t\t\t\t\t\tconst credentialConfigured = row.credential?.configured === true;',
 )
 
-replaceExactly(
-  'Claude type in setup and open provider editors',
-  '\t\t\t\t\t\t\t\t\t\trow,\n\t\t\t\t\t\t\t\t\t\tnamespace,',
-  '\t\t\t\t\t\t\t\t\t\trow,\n\t\t\t\t\t\t\t\t\t\tthinkingPresets: isClaudeProvider(row, state),\n\t\t\t\t\t\t\t\t\t\tnamespace,',
-  2,
-)
+replaceOnce('Claude type in setup editor', 'row, namespace,', 'row, thinkingPresets: isClaudeProvider(row, state), namespace,');
+replaceOnce('Claude type in open editor', 'row, namespace:', 'row, thinkingPresets: isClaudeProvider(row, state), namespace:');
 
 replaceOnce('row Claude badge',
   'row.entry.provider === "deepseek-account" ? (0, react_jsx_runtime.jsxs)("span", { className: ModelsSection_module_css_default["accountStatus"],',

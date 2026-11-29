@@ -101,14 +101,14 @@ function ClaudeAdaptiveThinking({ model, inherited, position, disabled, t, onCha
     style: { marginTop: 4, marginBottom: 12 },
     children: [react_jsx_runtime.jsxs("span", {
       className: `${ModelsSection_module_css_default["modelFieldLabel"]} ${ModelsSection_module_css_default["modelReasoningLabel"]}`,
-      children: [t("claudeAdaptiveThinking"), react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives.Tooltip, {
+      children: [t("claudeAdaptiveThinking"), react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives_client.Tooltip, {
         label: t("claudeAdaptiveHelp"), side: "right", delayMs: 0, focusDelayMs: 0, portal: true, openOnClick: true,
         children: react_jsx_runtime.jsx("button", {
           type: "button", className: ModelsSection_module_css_default["helpButton"],
           "aria-label": t("claudeAdaptiveHelpLabel"), children: "?"
         })
       })]
-    }), react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives.Switch, {
+    }), react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives_client.Switch, {
       checked: claudeAdaptiveEnabled(model, inherited), label,
       disabled: disabled || CLAUDE_KNOWN_MODELS[model.id]?.preset === "toggle",
       onChange: enabled => onChange(withClaudeAdaptive(model, enabled))
