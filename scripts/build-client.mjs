@@ -160,9 +160,12 @@ replaceOnce(
 
 replaceOnce(
   'Claude model row defaults and presets',
-  '\t\t\t\t\t\t\tinputField: "input",\n\t\t\t\t\t\t\tinputFallback: inputDefaults.get(textOf$1(model, "id")) ?? props.defaultInput,',
-  '\t\t\t\t\t\t\tinputField: "input",\n\t\t\t\t\t\t\tthinkingPresets: props.thinkingPresets,\n\t\t\t\t\t\t\tinputFallback: props.thinkingPresets && CLAUDE_KNOWN_MODELS[model.id] ? ["text", "image"] : inputDefaults.get(textOf$1(model, "id")) ?? props.defaultInput,',
+  '\t\t\t\t\t\t\tinputFallback: inputDefaults.get(textOf$1(model, "id")) ?? props.defaultInput,',
+  '\t\t\t\t\t\t\tthinkingPresets: props.thinkingPresets,\n\t\t\t\t\t\t\tinputFallback: props.thinkingPresets && CLAUDE_KNOWN_MODELS[model.id] ? ["text", "image"] : inputDefaults.get(textOf$1(model, "id")) ?? props.defaultInput,',
 )
+
+replaceOnce('forward Claude row settings', 'function ModelRowItem({ index, model,', 'function ModelRowItem({ thinkingPresets, index, model,');
+replaceOnce('forward Claude controls', 'inputField: "input", inputFallback,', 'inputField: "input", thinkingPresets, inputFallback,');
 
 replaceOnce(
   'custom Claude card enables thinking presets',
@@ -201,8 +204,8 @@ replaceOnce('preserve new model draft while editing identity',
   '\t\t\t\t\treturn Object.fromEntries(Object.entries({\n\t\t\t\t\t\t...model,\n\t\t\t\t\t\t...next\n\t\t\t\t\t}).filter(([key]) => !cleared.has(key)));',
   '\t\t\t\t\treturn carryClaudeDraft(model, Object.fromEntries(Object.entries({\n\t\t\t\t\t\t...model,\n\t\t\t\t\t\t...next\n\t\t\t\t\t}).filter(([key]) => !cleared.has(key))));')
 replaceOnce('new Claude defaults after model identity is entered',
-  '\t\t\t\t\t\t\tonFieldChange: (field, value) => {\n\t\t\t\t\t\t\t\tpatch(index, { [field]: value });',
-  '\t\t\t\t\t\t\tonIdBlur: () => {\n\t\t\t\t\t\t\t\tif (!props.thinkingPresets) return;\n\t\t\t\t\t\t\t\tconst next = finishClaudeDraft(model);\n\t\t\t\t\t\t\t\tif (next !== model) onChange(models.map((row, at) => at === index ? next : row));\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\tonFieldChange: (field, value) => {\n\t\t\t\t\t\t\t\tpatch(index, { [field]: value });')
+  'maxTokens: capacity("maxTokens"), onFieldChange: changeField,',
+  'maxTokens: capacity("maxTokens"), onIdBlur: () => { if (!thinkingPresets) return; const next = finishClaudeDraft(model); if (next !== model) onChange(models.map((row, at) => at === index ? next : row)); }, onFieldChange: changeField,');
 replaceOnce('new Claude profile compatible default effort',
   '\t\t\t\t\t\tvalue: profile\n\t\t\t\t\t}], openedAt);',
   '\t\t\t\t\t\tvalue: isAdaptiveClaude ? withNativeClaudeProfile(profile) : profile\n\t\t\t\t\t}], openedAt);')
@@ -226,7 +229,7 @@ if (panelAnchor.length !== 1) throw new Error('custom panel anchor not unique');
 let panel;
 function findPanel(node) {
   if (!node || typeof node !== 'object') return;
-  if (node.type === 'ConditionalExpression' && node.start === panelAnchor[0][0]) panel = node;
+  if (node.type === 'LogicalExpression' && node.start === panelAnchor[0][0] && node.end > panelAnchor[0][1]) panel = node;
   for (const value of Object.values(node)) {
     if (Array.isArray(value)) value.forEach(findPanel);
     else if (value && typeof value === 'object') findPanel(value);

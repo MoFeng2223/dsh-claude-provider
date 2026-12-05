@@ -98,10 +98,10 @@ test('RC2 provider diagnostics survive the directory join even for inactive prov
   assert.match(builtClient, /role: "alert",[\s\S]*?children: row\.entry\.error/)
 })
 
-test('builds the forked section against DSH 0.2.3-alpha.3', () => {
+test('builds the forked section against DSH 0.2.3-alpha.4', () => {
   assert.equal(packageManifest.exports['./client'], './lib/client.js')
   assert.equal(packageManifest.scripts.build, 'node scripts/build-client.mjs')
-  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.2.3-alpha.3')
+  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.2.3-alpha.4')
   assert.ok(!packageManifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-runtime'))
 })
 
@@ -113,7 +113,7 @@ test('model selection removes unchecked listed rows while preserving custom sett
   const custom = { id: 'claude-opus-5', contextWindow: 456000, reasoningEfforts: { high: 'max' }, compat: { forceAdaptiveThinking: false } };
   const unlisted = { id: 'private-model' };
   let saved, removed;
-  const run = (models, candidates, flipped) => reconcile({ useMemo: fn => fn() }, class {}, models, candidates, new Set(flipped), x => ({ ...x }), { thinkingPresets: true }, helperBindings.withFetchedClaudeMetadata, (x, k) => x[k], x => { saved = x }, { forget: x => { removed = x } }, () => {});
+  const run = (models, candidates, flipped) => reconcile({ useMemo: fn => fn(), useCallback: fn => fn }, class {}, models, candidates, new Set(flipped), x => ({ ...x }), { thinkingPresets: true }, helperBindings.withFetchedClaudeMetadata, (x, k) => x[k], x => { saved = x }, { forget: x => { removed = x } }, () => {});
   const result = run([custom, { id: 'old-model' }, unlisted], [{ id: custom.id }, { id: 'old-model' }, { id: 'claude-haiku-4-5' }], ['old-model', 'claude-haiku-4-5']);
   assert.equal(result.emptiesList, false);
   result.adoptPicked();
@@ -128,11 +128,11 @@ test('model selection removes unchecked listed rows while preserving custom sett
 test('filtered selection changes only visible candidates', () => {
   const start = builtClient.indexOf('const toggleVisibleCandidates =');
   const end = builtClient.indexOf('const askable =', start);
-  const toggle = new Function('visibleCandidates', 'allVisibleCandidatesPicked', 'pickedByDefault', 'setFlipped', builtClient.slice(start, end) + '; return toggleVisibleCandidates;');
+  const toggle = new Function('react', 'visibleCandidates', 'allVisibleCandidatesPicked', 'pickedByDefault', 'setFlipped', builtClient.slice(start, end) + '; return toggleVisibleCandidates;');
   let flipped = new Set(['hidden-model']);
-  toggle([{ id: 'visible-model' }], false, () => false, update => { flipped = update(flipped) })();
+  toggle({ useCallback: fn => fn }, [{ id: 'visible-model' }], false, () => false, update => { flipped = update(flipped) })();
   assert.deepEqual([...flipped].sort(), ['hidden-model', 'visible-model']);
-  toggle([{ id: 'visible-model' }], true, () => false, update => { flipped = update(flipped) })();
+  toggle({ useCallback: fn => fn }, [{ id: 'visible-model' }], true, () => false, update => { flipped = update(flipped) })();
   assert.deepEqual([...flipped], ['hidden-model']);
 });
 
