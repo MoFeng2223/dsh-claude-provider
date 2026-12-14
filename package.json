@@ -1,7 +1,7 @@
 {
   "name": "@mofeng2223/dsh-claude-provider",
-  "version": "0.7.3",
-  "description": "Custom Claude provider support for DeepSeek Harness 0.3.0-rc.1",
+  "version": "0.7.4",
+  "description": "Custom Claude provider support for DeepSeek Harness 0.3.0-rc.2",
   "author": "mofeng2223",
   "license": "MIT",
   "repository": {
@@ -62,7 +62,7 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-ui-settings-models": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings-models": "0.3.0-rc.2",
     "acorn": "8.19.0",
     "prettier": "3.10.1"
   }
