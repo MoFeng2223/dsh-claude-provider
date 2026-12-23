@@ -32,10 +32,12 @@ export const CLAUDE_KNOWN_MODELS = Object.freeze({
   'claude-opus-4-8': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five' }),
   'claude-opus-5': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five' }),
   'claude-opus-5-5': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five' }),
+  'claude-opus-5-6': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five', alwaysAdaptive: true }),
   'claude-sonnet-4-5-20250929': Object.freeze({ contextWindow: 200000, maxTokens: 64000, preset: 'toggle' }),
   'claude-sonnet-4-5': Object.freeze({ contextWindow: 200000, maxTokens: 64000, preset: 'toggle' }),
   'claude-sonnet-4-6': Object.freeze({ contextWindow: 1000000, maxTokens: 64000, preset: 'four' }),
   'claude-sonnet-5-5': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five' }),
+  'claude-sonnet-5-6': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five', alwaysAdaptive: true }),
   'claude-sonnet-5': Object.freeze({ contextWindow: 1000000, maxTokens: 128000, preset: 'five' }),
 })
 

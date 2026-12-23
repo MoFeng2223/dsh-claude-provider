@@ -581,3 +581,25 @@ test('Claude discovery reads the effective provider directory address', async ()
     }), /correct credential source/)
   }
 })
+
+for (const id of ['claude-opus-5-6', 'claude-sonnet-5-6']) {
+  test(`${id} uses the same defaults on discovery and manual entry`, async () => {
+    const [model] = await discoverAnthropicModels({
+      baseURL: 'https://example.com', apiKey: 'test-key',
+      fetchImpl: async () => jsonResponse({ data: [{ id }], has_more: false }),
+    })
+    const { withFetchedClaudeMetadata, newClaudeModel, carryClaudeDraft, withNativeClaudeModel } = helperBindings
+    const typed = carryClaudeDraft(newClaudeModel(), { id })
+    for (const entry of [withFetchedClaudeMetadata(model), typed]) {
+      const saved = withNativeClaudeModel(entry, false)
+      assert.equal(saved.contextWindow, 1000000)
+      assert.equal(saved.maxTokens, 128000)
+      assert.deepEqual(saved.input, ['text', 'image'])
+      assert.deepEqual(saved.reasoningEfforts, { low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' })
+      assert.equal(saved.compat.forceAdaptiveThinking, true)
+      assert.deepEqual(withNativeClaudeModel(saved), saved)
+    }
+    const custom = { id, maxTokens: 4096, input: ['text'], reasoningEfforts: { high: 'custom' } }
+    assert.deepEqual(withNativeClaudeModel(custom), { ...custom, compat: { forceAdaptiveThinking: true } })
+  })
+}

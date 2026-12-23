@@ -15,6 +15,7 @@ function reasoningEffortsForPreset(preset) {
 
 function claudeAdaptiveEnabled(model, inherited) {
   const known = CLAUDE_KNOWN_MODELS[model?.id];
+  if (known?.alwaysAdaptive) return true;
   if (known?.preset === "toggle") return false;
   const explicit = model?.compat?.forceAdaptiveThinking;
   if (typeof explicit === "boolean") return explicit;
@@ -110,7 +111,7 @@ function ClaudeAdaptiveThinking({ model, inherited, position, disabled, t, onCha
       })]
     }), react_jsx_runtime.jsx(_deepseek_ai_dsh_client_ui_primitives_client.Switch, {
       checked: claudeAdaptiveEnabled(model, inherited), label,
-      disabled: disabled || CLAUDE_KNOWN_MODELS[model.id]?.preset === "toggle",
+      disabled: disabled || CLAUDE_KNOWN_MODELS[model.id]?.preset === "toggle" || CLAUDE_KNOWN_MODELS[model.id]?.alwaysAdaptive === true,
       onChange: enabled => onChange(withClaudeAdaptive(model, enabled))
     })]
   });

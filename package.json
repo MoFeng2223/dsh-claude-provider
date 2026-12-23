@@ -1,6 +1,6 @@
 {
   "name": "@mofeng2223/dsh-claude-provider",
-  "version": "0.7.8",
+  "version": "0.7.9",
   "description": "Custom Claude provider support for DeepSeek Harness 0.4.0-alpha.1",
   "author": "mofeng2223",
   "license": "MIT",
