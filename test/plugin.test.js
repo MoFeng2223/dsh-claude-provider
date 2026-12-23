@@ -98,10 +98,10 @@ test('RC2 provider diagnostics survive the directory join even for inactive prov
   assert.match(builtClient, /role: "alert",[\s\S]*?children: row\.entry\.error/)
 })
 
-test('builds the forked section against DSH 0.3.0-rc.5', () => {
+test('builds the forked section against DSH 0.4.0-alpha.1', () => {
   assert.equal(packageManifest.exports['./client'], './lib/client.js')
   assert.equal(packageManifest.scripts.build, 'node scripts/build-client.mjs')
-  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.3.0-rc.5')
+  assert.equal(packageManifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models'], '0.4.0-alpha.1')
   assert.ok(!packageManifest.dsh.client.inject.includes('@deepseek-ai/dsh-client-runtime'))
 })
 
@@ -213,9 +213,10 @@ test('profile adaptive fallback migrates without overwriting explicit per-model 
   assert.equal(profile.models[0].compat, undefined)
 })
 
-test('official off placeholder is unchanged and retired preset notices are absent', () => {
+test('official optional Off value is editable and retired preset notices are absent', () => {
   assert.match(builtClient, /placeholder: level === "off" \? t\("modelReasoningOffValuePlaceholder"\) : level/)
-  assert.match(builtClient, /modelReasoningOffValuePlaceholder: "关闭思考"/)
+  assert.match(builtClient, /modelReasoningOffValuePlaceholder: "可选"/)
+  assert.match(builtClient, /"aria-invalid": !acceptedValue\(level, wire\),\s*disabled: disabled \|\| levelsOnly/)
   assert.doesNotMatch(builtClient, /thinkingPresetToggle|adaptiveClaudeEnabled|已按模型自动填入|已自动关闭/)
 })
 
@@ -492,9 +493,9 @@ test('overlapping model refreshes settle together only after the latest snapshot
   const end = builtClient.indexOf('\n\t\t};', start)
   assert.ok(start >= 0 && end > start)
   const createSnapshotStore = state => ({ update: fn => fn(state), getSnapshot: () => state })
-  const Store = new Function('_deepseek_ai_dsh_client_store', 'joinProviderDirectory',
+  const Store = new Function('_deepseek_ai_dsh_client_store', 'joinProviderDirectory', 'AUXILIARY_NS',
     `${builtClient.slice(start, end + 5)}; return ModelsSettingsStore;`)(
-    { createSnapshotStore }, () => [])
+    { createSnapshotStore }, () => [], 'auxiliary-model')
   const requests = []
   const controller = new Store({ remote: { llm: {
     listProviders: () => { const read = Promise.withResolvers(); requests.push(read); return read.promise },

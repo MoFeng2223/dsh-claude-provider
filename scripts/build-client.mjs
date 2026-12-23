@@ -186,8 +186,8 @@ replaceOnce('native reasoning editor model defaults',
   'const initialEntries = INITIAL_LEVELS.filter((level) => levels.includes(level)).map((level) => [level, defaultValue(level)]);',
   'const initialEntries = claude ? Object.entries(reasoningEffortsForPreset(CLAUDE_KNOWN_MODELS[model.id]?.preset ?? "five")) : INITIAL_LEVELS.filter((level) => levels.includes(level)).map((level) => [level, defaultValue(level)]);')
 replaceOnce('independent adaptive thinking switch',
-  '\t\t\t\t}), entries === void 0 ? null : (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [',
-  '\t\t\t\t}), claude ? (0, react_jsx_runtime.jsx)(ClaudeAdaptiveThinking, { model, inherited: adaptiveFallback, position, disabled, t, onChange }) : null, entries === void 0 ? null : (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [')
+  '\t\t\t\t}), levelRows]',
+  '\t\t\t\t}), claude ? (0, react_jsx_runtime.jsx)(ClaudeAdaptiveThinking, { model, inherited: adaptiveFallback, position, disabled, t, onChange }) : null, levelRows]')
 replaceOnce('Claude reasoning editor wiring',
   '\t\t\t\t\t\t\tlevels: props.reasoningLevels,',
   '\t\t\t\t\t\t\tlevels: props.reasoningLevels,\n\t\t\t\t\t\t\tclaude: props.thinkingPresets === true,\n\t\t\t\t\t\t\tadaptiveFallback: props.adaptiveFallback,')
