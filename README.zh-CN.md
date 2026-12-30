@@ -44,13 +44,24 @@ DSH Claude Provider 为 DeepSeek Harness 提供专用的 Claude 配置界面。�
 
 ### 安装已发布的版本
 
-浏览器界面使用 Web Profile：
+请根据 DeepSeek Harness（DSH）的版本选择对应的插件版本。近期发行版本对应关系如下：
+
+| DeepSeek Harness | DSH Claude Provider |
+| --- | --- |
+| `0.4.0-rc.1` / `0.4.0-alpha.3` | [`0.7.11`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.11) |
+| `0.4.0-rc.2` | [`0.7.12`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.12) |
+| `0.4.1-alpha.1` | [`0.7.13`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.13) |
+
+较早的 DSH 版本请参阅对应的[发行说明](https://github.com/MoFeng2223/dsh-claude-provider/releases)。表格列出各插件版本的适配目标，其他组合的兼容性尚未确认。
+
+浏览器界面使用 Web Profile。以下以 DSH `0.4.0-rc.1` 和插件 `0.7.11` 为例：
 
 ```sh
-npx @deepseek-ai/dsh plugin --profile web add @mofeng2223/dsh-claude-provider
+npx @deepseek-ai/dsh@0.4.0-rc.1 plugin --profile web add --save-exact @mofeng2223/dsh-claude-provider@0.7.11
+npx @deepseek-ai/dsh@0.4.0-rc.1 web
 ```
 
-安装后需要重启对应的 DeepSeek Harness 进程。
+安装或更新插件前，请关闭对应的 DeepSeek Harness 进程，安装后使用匹配的 DSH 版本重新启动。若使用表中的其他组合，请相应替换 DSH 和插件版本，安装与启动命令应使用同一 DSH 版本。运行时与插件的 npm 标签各自独立更新，不指定版本可能会安装到不匹配的组合。
 
 ### 从源码安装
 
@@ -65,23 +76,27 @@ mkdir -p dist
 npm pack --pack-destination dist
 ```
 
-将生成的包安装到 Web Profile：
+使用当前源码适配的 DSH 版本，将生成的包安装到 Web Profile。当前源码适配 `0.4.1-alpha.1`：
 
 ```sh
-npx @deepseek-ai/dsh plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
+npx @deepseek-ai/dsh@0.4.1-alpha.1 plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
 ```
+
+如果从较早的标签构建，请使用其发行说明中的对应 DSH 版本。
 
 ## 卸载
 
+请使用安装插件时对应的 DSH 版本，例如：
+
 ```sh
-npx @deepseek-ai/dsh plugin --profile web remove @mofeng2223/dsh-claude-provider
+npx @deepseek-ai/dsh@0.4.0-rc.1 plugin --profile web remove @mofeng2223/dsh-claude-provider
 ```
 
 卸载插件不会删除官方模型配置或已经保存的凭据。已有的 Claude 提供方会继续作为普通的 `anthropic-messages` 自定义提供方保留，已保存的推理档位和自适应思考配置仍然有效。卸载后将不再提供 Claude 专用的添加／编辑界面、分页模型探测和参数预填；官方的模型探测功能仍然可用。
 
-## DSH 0.1.7 升级与配置迁移
+## 历史说明：DSH 0.1.7 升级与配置迁移
 
-本版本适配 DSH 0.1.7-alpha.2。
+以下说明适用于曾经适配 DSH 0.1.7-alpha.2 的插件版本。当前版本请参阅上方的版本对应表。
 
 ### 1. 尚未安装新版 DSH
 
