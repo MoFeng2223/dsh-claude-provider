@@ -51,6 +51,7 @@ DSH Claude Provider 为 DeepSeek Harness 提供专用的 Claude 配置界面。�
 | `0.4.0-rc.1` / `0.4.0-alpha.3` | [`0.7.11`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.11) |
 | `0.4.0-rc.2` | [`0.7.12`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.12) |
 | `0.4.1-alpha.1` | [`0.7.13`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.13) |
+| `0.4.1-alpha.2` | [`0.7.14`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.14) |
 
 较早的 DSH 版本请参阅对应的[发行说明](https://github.com/MoFeng2223/dsh-claude-provider/releases)。表格列出各插件版本的适配目标，其他组合的兼容性尚未确认。
 
@@ -76,10 +77,10 @@ mkdir -p dist
 npm pack --pack-destination dist
 ```
 
-使用当前源码适配的 DSH 版本，将生成的包安装到 Web Profile。当前源码适配 `0.4.1-alpha.1`：
+使用当前源码适配的 DSH 版本，将生成的包安装到 Web Profile。当前源码适配 `0.4.1-alpha.2`：
 
 ```sh
-npx @deepseek-ai/dsh@0.4.1-alpha.1 plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
+npx @deepseek-ai/dsh@0.4.1-alpha.2 plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
 ```
 
 如果从较早的标签构建，请使用其发行说明中的对应 DSH 版本。

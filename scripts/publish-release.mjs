@@ -50,8 +50,7 @@ const dshResponse = await fetch(`${registry}/-/package/${encodeURIComponent('@de
 if (!dshResponse.ok) throw new Error('Could not read DSH dist-tags')
 const dshTags = await dshResponse.json()
 const target = manifest.devDependencies['@deepseek-ai/dsh-client-ui-settings-models']
-const channel = ['alpha', 'next', 'latest'].find(tag => dshTags[tag] === target)
-const command = `npx @deepseek-ai/dsh@${channel ?? target} web`
+const command = `npx @deepseek-ai/dsh@${target} web`
 const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const tagText = ['latest', 'next', 'alpha'].filter(tag => dshTags[tag]).map(tag => `\`${tag}\`: ${dshTags[tag]}`).join(', ')
 const body = `## Changes

@@ -51,6 +51,7 @@ Choose the plugin release that matches your DeepSeek Harness (DSH) version. Rece
 | `0.4.0-rc.1` / `0.4.0-alpha.3` | [`0.7.11`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.11) |
 | `0.4.0-rc.2` | [`0.7.12`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.12) |
 | `0.4.1-alpha.1` | [`0.7.13`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.13) |
+| `0.4.1-alpha.2` | [`0.7.14`](https://github.com/MoFeng2223/dsh-claude-provider/releases/tag/v0.7.14) |
 
 For older DSH versions, see the corresponding [release notes](https://github.com/MoFeng2223/dsh-claude-provider/releases). The table lists release targets; other combinations are not assumed to be compatible.
 
@@ -76,10 +77,10 @@ mkdir -p dist
 npm pack --pack-destination dist
 ```
 
-Install the generated package into the Web profile using the DSH version targeted by your checkout. For the current source targeting `0.4.1-alpha.1`:
+Install the generated package into the Web profile using the DSH version targeted by your checkout. For the current source targeting `0.4.1-alpha.2`:
 
 ```sh
-npx @deepseek-ai/dsh@0.4.1-alpha.1 plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
+npx @deepseek-ai/dsh@0.4.1-alpha.2 plugin --profile web add ./dist/mofeng2223-dsh-claude-provider-*.tgz
 ```
 
 If you build from an older tag, use the matching DSH version from its release notes.

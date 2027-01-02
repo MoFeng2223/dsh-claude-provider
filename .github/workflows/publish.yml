@@ -43,6 +43,8 @@ jobs:
       - run: npm test
       - name: Check committed build
         run: git diff --exit-code
+      - name: Check release documentation
+        run: node scripts/check-release-docs.mjs
       - name: Pack verified files
         run: npm pack --json > "$RUNNER_TEMP/package-pack.json"
       - name: Publish and verify npm package
